@@ -1,0 +1,844 @@
+﻿طلا ۲
+─────
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زرین گلد | بازی کن، امتیاز بگیر، برداشت کن</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#ffd45e; --gold-2:#f0a91b; --bg:#07070b;
+  --panel:rgba(255,255,255,.045); --stroke:rgba(255,212,94,.18);
+  --txt:#f5f0e4; --muted:#9b9384; --ok:#3ddc84; --warn:#ffb020;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:Vazirmatn,Tahoma,system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(255,212,94,.13), transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, rgba(240,169,27,.10), transparent 60%),
+    var(--bg);
+  color:var(--txt); overflow-x:hidden;
+}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* HEADER */
+.top{
+  position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;
+  align-items:center;gap:14px;padding:14px clamp(14px,4vw,44px);
+  backdrop-filter:blur(14px);
+  background:linear-gradient(180deg, rgba(10,10,14,.92), rgba(10,10,14,.55));
+  border-bottom:1px solid var(--stroke);flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  font-size:20px;background:linear-gradient(145deg,#ffe89b,#f0a91b 55%,#8a5a00);
+  color:#2b1a00;font-weight:800;animation:pulseLogo 3s ease-in-out infinite;
+}
+@keyframes pulseLogo{
+  0%,100%{box-shadow:0 0 18px rgba(255,212,94,.35)}
+  50%{box-shadow:0 0 34px rgba(255,212,94,.75)}
+}
+.brand b{display:block;font-size:17px;letter-spacing:.4px}
+.brand small{display:block;color:var(--muted);font-size:11.5px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;
+  padding:8px 16px;min-width:118px;text-align:center}
+.stat span{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}
+.stat.gold b{
+  background:linear-gradient(90deg,#fff2b8,#ffd45e,#f0a91b,#ffd45e);
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;
+  color:transparent;animation:shine 3s linear infinite;
+}
+@keyframes shine{to{background-position:200% center}}
+
+/* LAYOUT */
+main{position:relative;z-index:2;padding:0 clamp(14px,4vw,44px) 90px;max-width:1180px;margin:0 auto}
+.sec{margin-top:46px}
+.sec-title{font-size:20px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.sec-title::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,var(--stroke),transparent)}
+
+/* HERO */
+.hero{position:relative;text-align:center;padding:70px 16px 40px;overflow:hidden}
+.hero h1{
+  font-size:clamp(28px,5.5vw,52px);line-height:1.35;font-weight:800;
+  background:linear-gradient(100deg,#fff6cc,#ffd45e 30%,#f0a91b 55%,#fff6cc 85%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;
+  color:transparent;animation:shine 5s linear infinite;
+}
+.hero p{color:var(--muted);margin-top:14px;font-size:15px;line-height:2}
+.floatcoin{position:absolute;font-size:34px;opacity:.5;pointer-events:none;
+  filter:drop-shadow(0 0 14px rgba(255,212,94,.7));
+  animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{
+  0%,100%{transform:translateY(0) rotate(-8deg)}
+  50%{transform:translateY(-26px) rotate(12deg)}
+}
+
+/* CARDS */
+.card{
+  background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid var(--stroke);border-radius:22px;padding:22px;
+  position:relative;overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(255,212,94,.35)}
+.card h3{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.muted{color:var(--muted);font-size:12.5px;line-height:1.9}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+
+/* BUTTONS */
+.btn{
+  font-family:inherit;font-size:14px;font-weight:600;
+  border:1px solid var(--stroke);background:rgba(255,255,255,.06);
+  color:var(--txt);padding:12px 22px;border-radius:14px;cursor:pointer;
+  transition:.25s;
+}
+.btn:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.gold{
+  background:linear-gradient(140deg,#ffe89b,#f0a91b 60%,#c98600);
+  color:#2b1a00;border:none;font-weight:800;
+  box-shadow:0 10px 30px -10px rgba(240,169,27,.85);
+}
+.btn.gold:hover{box-shadow:0 14px 40px -8px rgba(255,212,94,.9)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+
+/* TAP GAME */
+.taparea{
+  position:relative;height:250px;margin-top:14px;border-radius:18px;
+  background:
+    radial-gradient(circle at 50% 120%, rgba(255,212,94,.18), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0 12px, transparent 12px 24px),
+    #0d0c10;
+  border:1px dashed rgba(255,212,94,.25);overflow:hidden;
+}
+.tap-overlay{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(7,7,11,.72);backdrop-filter:blur(3px);z-index:5;
+  transition:opacity .3s, visibility .3s;
+}
+.tap-overlay.hide{opacity:0;visibility:hidden}
+.tap-hud{
+  position:absolute;top:10px;left:10px;right:10px;display:flex;
+  justify-content:space-between;font-size:12.5px;color:var(--muted);
+  z-index:4;pointer-events:none;
+}
+.tap-hud b{color:var(--gold)}
+.tcoin{
+  position:absolute;font-size:30px;background:none;border:none;cursor:pointer;
+  transform:translate(-50%,-50%);animation:popIn .28s cubic-bezier(.2,1.6,.4,1);
+  filter:drop-shadow(0 0 10px rgba(255,212,94,.8));
+  user-select:none;padding:6px;z-index:6;
+}
+@keyframes popIn{
+  from{transform:translate(-50%,-50%) scale(.2);opacity:0}
+  to{transform:translate(-50%,-50%) scale(1);opacity:1}
+}
+
+/* WHEEL */
+.wheel-wrap{position:relative;display:grid;place-items:center;margin:12px 0 16px}
+#wheel{display:block;border-radius:50%;
+  box-shadow:0 0 40px rgba(255,212,94,.28), inset 0 0 40px rgba(0,0,0,.6)}
+.pointer{
+  position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:13px solid transparent;
+  border-right:13px solid transparent;border-top:24px solid var(--gold);
+  z-index:3;filter:drop-shadow(0 0 10px rgba(255,212,94,.9));
+}
+
+/* FORMS */
+.field{margin-top:12px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+input[type=text],input[type=number]{
+  width:100%;font-family:inherit;font-size:14px;background:rgba(0,0,0,.35);
+  color:var(--txt);border:1px solid var(--stroke);border-radius:12px;
+  padding:13px 14px;outline:none;transition:.25s;letter-spacing:.5px;
+}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,212,94,.13)}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:inherit;font-size:12.5px;background:rgba(255,212,94,.08);
+  color:var(--gold);border:1px solid rgba(255,212,94,.28);
+  padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s;
+}
+.chip:hover{background:rgba(255,212,94,.2);transform:translateY(-2px)}
+
+/* WALLET */
+.balance-card{
+  background:
+    radial-gradient(600px 200px at 100% 0%, rgba(255,212,94,.22), transparent 65%),
+    linear-gradient(150deg,#171208,#0b0a0e);
+  border:1px solid rgba(255,212,94,.35);border-radius:26px;padding:26px;
+  position:relative;overflow:hidden;
+}
+.balance-card::after{
+  content:"";position:absolute;top:-60%;right:-30%;width:340px;height:340px;
+  background:conic-gradient(from 0deg, transparent, rgba(255,212,94,.16), transparent 60%);
+  animation:spinGlow 9s linear infinite;
+}
+@keyframes spinGlow{to{transform:rotate(360deg)}}
+.balance-card .lbl{font-size:12.5px;color:var(--muted);position:relative}
+.balance-card .big{
+  font-size:clamp(26px,5vw,40px);font-weight:800;margin-top:6px;
+  font-variant-numeric:tabular-nums;position:relative;
+  background:linear-gradient(90deg,#fff6cc,#ffd45e,#f0a91b);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.balance-card .pts{
+  margin-top:14px;display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,212,94,.1);border:1px solid rgba(255,212,94,.3);
+  padding:8px 16px;border-radius:999px;font-size:13px;color:var(--gold);
+  position:relative;
+}
+
+/* TX */
+.tx{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.06);margin-bottom:10px;
+  animation:slideIn .4s ease both;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tx .t{font-size:13.5px;font-weight:600}
+.tx .d{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.8}
+.tx .amt{font-size:14px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tx .amt.in{color:var(--ok)}
+.tx .amt.out{color:#ff7a7a}
+.badge{font-size:10.5px;padding:3px 9px;border-radius:999px;display:inline-block;margin-top:6px}
+.badge.pending{background:rgba(255,176,32,.15);color:var(--warn);border:1px solid rgba(255,176,32,.35)}
+.badge.done{background:rgba(61,220,132,.13);color:var(--ok);border:1px solid rgba(61,220,132,.3)}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
+
+/* TOAST / MODAL */
+#toasts{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:999;
+  display:flex;flex-direction:column;gap:10px;align-items:center;
+  width:max-content;max-width:92vw;
+}
+.toast{
+  background:linear-gradient(140deg,rgba(30,24,10,.97),rgba(14,12,8,.97));
+  border:1px solid rgba(255,212,94,.4);color:var(--txt);font-size:13.5px;
+  padding:13px 22px;border-radius:14px;text-align:center;
+  box-shadow:0 16px 40px -12px rgba(0,0,0,.9);
+  animation:toastIn .35s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+
+.modal{position:fixed;inset:0;z-index:1000;display:none;place-items:center;
+  background:rgba(4,4,7,.82);backdrop-filter:blur(6px);padding:20px}
+.modal.show{display:grid;animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{
+  background:linear-gradient(160deg,#161307,#0b0a0e);
+  border:1px solid rgba(255,212,94,.4);border-radius:24px;padding:30px;
+  max-width:420px;width:100%;text-align:center;
+  box-shadow:0 30px 80px -20px rgba(255,212,94,.4);
+  animation:popUp .4s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes popUp{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box .ico{font-size:46px;margin-bottom:10px}
+.modal-box h3{font-size:18px;margin-bottom:8px}
+.code-box{
+  margin:16px 0;padding:16px;border-radius:14px;background:rgba(255,212,94,.09);
+  border:1px dashed rgba(255,212,94,.5);font-size:17px;font-weight:800;
+  letter-spacing:1.5px;color:var(--gold);word-break:break-all;
+}
+
+/* FX */
+.burst{
+  position:fixed;width:8px;height:8px;border-radius:50%;background:var(--gold);
+  pointer-events:none;z-index:900;box-shadow:0 0 12px var(--gold);
+  animation:burstOut .6s ease-out forwards;
+}
+@keyframes burstOut{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.confetti{
+  position:fixed;width:9px;height:9px;top:-12px;z-index:998;pointer-events:none;
+  animation:fall linear forwards;
+}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+
+footer{text-align:center;color:#4e4a42;font-size:11.5px;padding:40px 16px;
+  line-height:2;position:relative;z-index:2}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">◆</div>
+    <div><b>زرین گلد</b><small>بازی کن · امتیاز بگیر · برداشت کن</small></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span>امتیاز</span><b id="hdrPoints">۰</b></div>
+    <div class="stat gold"><span>کیف پول (تومان)</span><b id="hdrBalance">۰</b></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="floatcoin" style="top:12%;left:8%">🪙</span>
+    <span class="floatcoin" style="top:60%;left:16%;animation-delay:1.4s">💰</span>
+    <span class="floatcoin" style="top:20%;right:10%;animation-delay:.8s">🪙</span>
+    <span class="floatcoin" style="top:68%;right:14%;animation-delay:2.1s">✨</span>
+    <h1>طلات رو از بازی بگیر</h1>
+    <p>در بازی‌ها شرکت کن، امتیاز جمع کن، امتیاز رو به پول تبدیل کن<br>و مستقیم به کارت بانکی خودت برداشت کن.</p>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title">🎮 بازی‌ها</h2>
+    <div class="grid2">
+
+      <div class="card">
+        <h3>🪙 ضربه به طلا</h3>
+        <p class="muted">۱۵ ثانیه فرصت داری. روی سکه‌های طلایی بزن — هر سکه <b style="color:var(--gold)">۱۰ امتیاز</b>.</p>
+        <div class="taparea" id="tapArea">
+          <div class="tap-hud">
+            <span>⏱ <b id="tapTime">۱۵</b> ثانیه</span>
+            <span>🪙 <b id="tapScore">۰</b></span>
+          </div>
+          <div class="tap-overlay" id="tapOverlay">
+            <button class="btn gold" id="tapStart">شروع بازی</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎡 گردونه شانس</h3>
+        <p class="muted">هر ۲۰ ثانیه یک‌بار. جایزه تا <b style="color:var(--gold)">۵۰۰ امتیاز</b>!</p>
+        <div class="wheel-wrap">
+          <div class="pointer"></div>
+          <canvas id="wheel" width="300" height="300"></canvas>
+        </div>
+        <button class="btn gold wide" id="spinBtn">بچرخان</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title">👛 کیف پول</h2>
+
+    <div class="balance-card">
+      <div class="lbl">موجودی قابل برداشت</div>
+      <div class="big"><span id="bigBalance">۰</span> <span style="font-size:.5em">تومان</span></div>
+      <div class="pts">🪙 <span id="bigPoints">۰</span> امتیاز &nbsp;|&nbsp; هر امتیاز = ۱۰ تومان</div>
+    </div>
+
+    <div class="grid2" style="margin-top:18px">
+
+      <div class="card">
+        <h3>🔄 تبدیل امتیاز به پول</h3>
+        <p class="muted">نرخ تبدیل: ۱ امتیاز = ۱۰ تومان</p>
+        <div class="field">
+          <label>تعداد امتیاز</label>
+          <input type="number" id="convertInput" placeholder="مثلاً 500" min="1">
+        </div>
+        <div class="row">
+          <button class="btn gold" id="convertBtn" style="flex:1">تبدیل کن</button>
+          <button class="btn" id="convertAll">همه</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💳 شارژ کیف پول</h3>
+        <p class="muted">حداقل ۱۰٬۰۰۰ تومان</p>
+        <div class="chips">
+          <button class="chip" data-amount="50000">۵۰٬۰۰۰</button>
+          <button class="chip" data-amount="100000">۱۰۰٬۰۰۰</button>
+          <button class="chip" data-amount="200000">۲۰۰٬۰۰۰</button>
+          <button class="chip" data-amount="500000">۵۰۰٬۰۰۰</button>
+        </div>
+        <div class="field">
+          <label>مبلغ دلخواه (تومان)</label>
+          <input type="number" id="chargeInput" placeholder="مثلاً 75000" min="10000">
+        </div>
+        <button class="btn gold wide" id="chargeBtn" style="margin-top:12px">شارژ کن</button>
+      </div>
+
+      <div class="card" style="grid-column:1/-1">
+        <h3>🏦 برداشت به کارت بانکی</h3>
+        <p class="muted">حداقل برداشت ۵۰٬۰۰۰ تومان — پس از ثبت، کد پیگیری به شما داده می‌شود.</p>
+        <div class="field">
+          <label>شماره کارت (۱۶ رقم)</label>
+          <input type="text" id="cardInput" inputmode="numeric" placeholder="6037 9977 1234 5678" maxlength="19">
+        </div>
+        <div class="field">
+          <label>نام و نام خانوادگی صاحب کارت</label>
+          <input type="text" id="nameInput" placeholder="مثلاً علی محمدی">
+        </div>
+        <div class="field">
+          <label>مبلغ برداشت (تومان)</label>
+          <input type="number" id="amountInput" placeholder="حداقل ۵۰٬۰۰۰" min="50000">
+        </div>
+        <button class="btn gold wide" id="withdrawBtn" style="margin-top:16px">ثبت درخواست برداشت</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title">🧾 تراکنش‌ها</h2>
+    <div id="txList"></div>
+  </section>
+</main>
+
+<footer>
+  زرین گلد · نسخهٔ نمایشی (Demo)<br>
+  این نسخه فقط فرانت‌اند است و هیچ پرداخت واقعی انجام نمی‌شود.
+</footer>
+
+<div id="toasts"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="ico">✅</div>
+    <h3>درخواست برداشت ثبت شد</h3>
+    <p class="muted" id="modalDesc"></p>
+    <div class="code-box" id="modalCode">—</div>
+    <button class="btn gold wide" id="copyCode">کپی کد پیگیری</button>
+    <button class="btn wide" id="closeModal" style="margin-top:10px">بستن</button>
+  </div>
+</div>
+
+<script>
+/* ================= ابزارها ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const faNum = n => Number(n).toLocaleString('fa-IR');
+const RATE = 10;
+const MIN_WITHDRAW = 50000;
+const MIN_CHARGE = 10000;
+const KEY = 'zaringold_v1';
+
+/* ================= وضعیت ================= */
+let state = { points: 100, balance: 0, txs: [] };
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){
+      const d = JSON.parse(raw);
+      state.points  = Number(d.points)  || 0;
+      state.balance = Number(d.balance) || 0;
+      state.txs     = Array.isArray(d.txs) ? d.txs : [];
+    }
+  }catch(e){}
+}
+
+/* ================= رندر ================= */
+function render(){
+  $('#hdrPoints').textContent  = faNum(state.points);
+  $('#hdrBalance').textContent = faNum(state.balance);
+  $('#bigPoints').textContent  = faNum(state.points);
+  $('#bigBalance').textContent = faNum(state.balance);
+  renderTxs();
+}
+
+function renderTxs(){
+  const box = $('#txList');
+  if(!state.txs.length){
+    box.innerHTML = '<div class="empty">هنوز تراکنشی ثبت نشده است 🌱</div>';
+    return;
+  }
+  box.innerHTML = state.txs.map(t => `
+    <div class="tx">
+      <div>
+        <div class="t">${t.title}</div>
+        <div class="d">${t.desc || ''} · ${t.date}</div>
+        ${t.code ? `<div class="d">کد پیگیری: <b style="color:var(--gold)">${t.code}</b></div>` : ''}
+        <span class="badge ${t.status === 'موفق' ? 'done' : 'pending'}">${t.status}</span>
+      </div>
+      <div class="amt ${t.dir}">${t.dir === 'in' ? '+' : '−'}${faNum(t.amount)}</div>
+    </div>
+  `).join('');
+}
+
+function addTx(title, dir, amount, status, desc, code){
+  state.txs.unshift({
+    title, dir, amount, status,
+    desc: desc || '', code: code || '',
+    date: new Date().toLocaleString('fa-IR', {dateStyle:'short', timeStyle:'short'})
+  });
+  state.txs = state.txs.slice(0, 60);
+}
+
+/* ================= توست / افکت ================= */
+function toast(msg){
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  $('#toasts').appendChild(el);
+  setTimeout(() => {
+    el.style.transition = '.35s';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    setTimeout(() => el.remove(), 360);
+  }, 2600);
+}
+
+function confetti(count){
+  count = count || 25;
+  const colors = ['#ffd45e','#f0a91b','#fff2b8','#3ddc84','#ffffff'];
+  for(let i = 0; i < count; i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+    c.style.animationDelay = (Math.random() * .35) + 's';
+    c.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3600);
+  }
+}
+
+function burst(el){
+  const r = el.getBoundingClientRect();
+  for(let i = 0; i < 7; i++){
+    const p = document.createElement('div');
+    p.className = 'burst';
+    p.style.left = (r.left + r.width / 2) + 'px';
+    p.style.top  = (r.top + r.height / 2) + 'px';
+    const a = Math.random() * Math.PI * 2, d = 28 + Math.random() * 46;
+    p.style.setProperty('--dx', Math.cos(a) * d + 'px');
+    p.style.setProperty('--dy', Math.sin(a) * d + 'px');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 620);
+  }
+}
+
+/* ================= پس‌زمینه ذرات ================= */
+(function fx(){
+  const cv = $('#fx'), ctx = cv.getContext('2d');
+  let W, H, parts = [];
+  function resize(){
+    W = cv.width = innerWidth;
+    H = cv.height = innerHeight;
+  }
+  function make(){
+    parts = [];
+    const n = Math.min(45, Math.floor(W / 32));
+    for(let i = 0; i < n; i++){
+      parts.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1 + Math.random() * 2.4,
+        vy: .12 + Math.random() * .4,
+        vx: (Math.random() - .5) * .18,
+        a: .15 + Math.random() * .45
+      });
+    }
+  }
+  function loop(){
+    ctx.clearRect(0, 0, W, H);
+    for(const p of parts){
+      p.y -= p.vy; p.x += p.vx;
+      if(p.y < -10){ p.y = H + 10; p.x = Math.random() * W; }
+      if(p.x < -10) p.x = W + 10;
+      if(p.x > W + 10) p.x = -10;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,212,94,' + p.a + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  resize(); make(); loop();
+  addEventListener('resize', () => { resize(); make(); });
+})();
+
+/* ================= بازی ۱: ضربه به طلا ================= */
+const tapArea = $('#tapArea');
+const tapOverlay = $('#tapOverlay');
+const tapTimeEl = $('#tapTime');
+const tapScoreEl = $('#tapScore');
+const tap = { on: false, score: 0, left: 15, t1: null, t2: null };
+
+function startTap(){
+  if(tap.on) return;
+  tap.on = true;
+  tap.score = 0;
+  tap.left = 15;
+  tapScoreEl.textContent = faNum(0);
+  tapTimeEl.textContent = faNum(15);
+  tapOverlay.classList.add('hide');
+
+  tap.t1 = setInterval(() => {
+    tap.left--;
+    tapTimeEl.textContent = faNum(Math.max(tap.left, 0));
+    if(tap.left <= 0) endTap();
+  }, 1000);
+
+  tap.t2 = setInterval(spawnCoin, 470);
+  spawnCoin();
+}
+
+function endTap(){
+  if(!tap.on) return;
+  tap.on = false;
+  clearInterval(tap.t1);
+  clearInterval(tap.t2);
+  tapArea.querySelectorAll('.tcoin').forEach(e => e.remove());
+  tapOverlay.classList.remove('hide');
+  $('#tapStart').textContent = 'دوباره بازی کن';
+  toast('⏱ تمام شد! ' + faNum(tap.score) + ' امتیاز گرفتی');
+  if(tap.score >= 100) confetti(20);
+}
+
+function spawnCoin(){
+  if(!tap.on) return;
+  const c = document.createElement('button');
+  c.className = 'tcoin';
+  c.textContent = ['🪙','🟡','💰'][Math.floor(Math.random() * 3)];
+  c.style.left = (10 + Math.random() * 80) + '%';
+  c.style.top  = (20 + Math.random() * 64) + '%';
+  c.onclick = e => {
+    e.stopPropagation();
+    if(!tap.on) return;
+    tap.score += 10;
+    tapScoreEl.textContent = faNum(tap.score);
+    state.points += 10;
+    save(); render();
+    burst(c);
+    c.remove();
+  };
+  tapArea.appendChild(c);
+  setTimeout(() => { if(c.isConnected) c.remove(); }, 1350);
+}
+
+$('#tapStart').addEventListener('click', startTap);
+
+/* ================= بازی ۲: گردونه شانس ================= */
+const wheelCanvas = $('#wheel');
+const wctx = wheelCanvas.getContext('2d');
+const SEGS = [10, 50, 0, 200, 25, 500, 5, 100];
+const SEG_COLORS = ['#1d1810', '#352a10'];
+
+function drawWheel(){
+  const R = 150, cx = 150, cy = 150;
+  const seg = (Math.PI * 2) / SEGS.length;
+  wctx.clearRect(0, 0, 300, 300);
+
+  SEGS.forEach((v, i) => {
+    const a0 = -Math.PI / 2 + i * seg;
+    wctx.beginPath();
+    wctx.moveTo(cx, cy);
+    wctx.arc(cx, cy, R, a0, a0 + seg);
+    wctx.closePath();
+    wctx.fillStyle = SEG_COLORS[i % 2];
+    wctx.fill();
+    wctx.strokeStyle = 'rgba(255,212,94,.4)';
+    wctx.lineWidth = 2;
+    wctx.stroke();
+
+    wctx.save();
+    wctx.translate(cx, cy);
+    wctx.rotate(a0 + seg / 2);
+    wctx.textAlign = 'right';
+    wctx.textBaseline = 'middle';
+    wctx.fillStyle = '#ffd45e';
+    wctx.font = 'bold 19px Vazirmatn, Tahoma';
+    wctx.fillText(faNum(v), R - 20, 0);
+    wctx.restore();
+  });
+
+  wctx.beginPath();
+  wctx.arc(cx, cy, 27, 0, Math.PI * 2);
+  wctx.fillStyle = '#0a0906';
+  wctx.fill();
+  wctx.strokeStyle = '#ffd45e';
+  wctx.lineWidth = 3;
+  wctx.stroke();
+}
+drawWheel();
+
+let rotation = 0;
+let spinning = false;
+let spinReadyAt = 0;
+const SPIN_COOLDOWN = 20000;
+
+function updateSpinBtn(){
+  const btn = $('#spinBtn');
+  if(spinning){
+    btn.disabled = true;
+    btn.textContent = 'در حال چرخش...';
+    return;
+  }
+  const left = spinReadyAt - Date.now();
+  if(left > 0){
+    btn.disabled = true;
+    btn.textContent = '⏳ ' + Math.ceil(left / 1000) + ' ثانیه';
+  } else {
+    btn.disabled = false;
+    btn.textContent = 'بچرخان';
+  }
+}
+setInterval(updateSpinBtn, 250);
+
+$('#spinBtn').addEventListener('click', () => {
+  if(spinning) return;
+  if(Date.now() < spinReadyAt){
+    toast('⏳ ' + Math.ceil((spinReadyAt - Date.now()) / 1000) + ' ثانیه دیگر صبر کن');
+    return;
+  }
+
+  spinning = true;
+  spinReadyAt = Date.now() + SPIN_COOLDOWN;
+  updateSpinBtn();
+
+  const idx = Math.floor(Math.random() * SEGS.length);
+  const segDeg = 360 / SEGS.length;
+  const need = (360 - ((idx * segDeg + segDeg / 2) % 360)) % 360;
+  const cur = ((rotation % 360) + 360) % 360;
+  rotation += 360 * 5 + ((need - cur + 360) % 360);
+
+  wheelCanvas.style.transition = 'transform 4.6s cubic-bezier(.15,.72,.15,1)';
+  wheelCanvas.style.transform = 'rotate(' + rotation + 'deg)';
+
+  setTimeout(() => {
+    spinning = false;
+    const v = SEGS[idx];
+    state.points += v;
+    save(); render();
+    toast(v > 0 ? ('🎉 ' + faNum(v) + ' امتیاز بردی!') : '😅 این بار صفر شد، شانس بعدی!');
+    if(v >= 200) confetti(35);
+    updateSpinBtn();
+  }, 4700);
+});
+
+/* ================= تبدیل امتیاز ================= */
+$('#convertBtn').addEventListener('click', () => {
+  const amount = Math.floor(Number($('#convertInput').value));
+  if(!amount || amount <= 0) return toast('تعداد امتیاز معتبر نیست');
+  if(amount > state.points)  return toast('امتیاز کافی نداری');
+
+  state.points -= amount;
+  const toman = amount * RATE;
+  state.balance += toman;
+  addTx('تبدیل امتیاز به پول', 'in', toman, 'موفق', 'تبدیل ' + faNum(amount) + ' امتیاز');
+  save(); render();
+  $('#convertInput').value = '';
+  toast('✅ ' + faNum(toman) + ' تومان به کیف پول اضافه شد');
+  confetti(18);
+});
+
+$('#convertAll').addEventListener('click', () => {
+  $('#convertInput').value = state.points;
+});
+
+/* ================= شارژ کیف پول ================= */
+$$('.chip').forEach(ch => {
+  ch.addEventListener('click', () => {
+    $('#chargeInput').value = ch.dataset.amount;
+  });
+});
+
+$('#chargeBtn').addEventListener('click', () => {
+  const amount = Math.floor(Number($('#chargeInput').value));
+  if(!amount || amount < MIN_CHARGE){
+    return toast('حداقل شارژ ' + faNum(MIN_CHARGE) + ' تومان است');
+  }
+  state.balance += amount;
+  addTx('شارژ کیف پول', 'in', amount, 'موفق', 'درگاه پرداخت (شبیه‌سازی)');
+  save(); render();
+  $('#chargeInput').value = '';
+  toast('💳 کیف پول شما ' + faNum(amount) + ' تومان شارژ شد');
+  confetti(30);
+});
+
+/* ================= برداشت ================= */
+$('#cardInput').addEventListener('input', e => {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 16);
+  e.target.value = v.replace(/(.{4})/g, '$1 ').trim();
+});
+
+function genCode(){
+  const t = Date.now().toString(36).toUpperCase().slice(-6);
+  const r = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return 'ZG-' + t + '-' + r;
+}
+
+$('#withdrawBtn').addEventListener('click', () => {
+  const card = $('#cardInput').value.replace(/\D/g, '');
+  const name = $('#nameInput').value.trim();
+  const amount = Math.floor(Number($('#amountInput').value));
+
+  if(card.length !== 16) return toast('شماره کارت باید دقیقاً ۱۶ رقم باشد');
+  if(name.length < 3)    return toast('نام صاحب کارت را کامل وارد کن');
+  if(!amount || amount < MIN_WITHDRAW){
+    return toast('حداقل مبلغ برداشت ' + faNum(MIN_WITHDRAW) + ' تومان است');
+  }
+  if(amount > state.balance) return toast('موجودی کیف پول کافی نیست');
+
+  state.balance -= amount;
+  const code = genCode();
+  const masked = '•••• •••• •••• ' + card.slice(-4);
+
+  addTx('برداشت به کارت بانکی', 'out', amount, 'در انتظار تایید',
+        name + ' · ' + masked, code);
+  save(); render();
+
+  $('#modalDesc').textContent =
+    faNum(amount) + ' تومان به کارت ' + masked + ' در حال انتقال است.';
+  $('#modalCode').textContent = code;
+  $('#modal').classList.add('show');
+  confetti(45);
+
+  $('#cardInput').value = '';
+  $('#nameInput').value = '';
+  $('#amountInput').value = '';
+});
+
+/* ================= مودال ================= */
+$('#closeModal').addEventListener('click', () => {
+  $('#modal').classList.remove('show');
+});
+$('#modal').addEventListener('click', e => {
+  if(e.target.id === 'modal') $('#modal').classList.remove('show');
+});
+$('#copyCode').addEventListener('click', () => {
+  const code = $('#modalCode').textContent;
+  const done = () => toast('📋 کد پیگیری کپی شد');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(done).catch(() => {
+      fallbackCopy(code); done();
+    });
+  } else {
+    fallbackCopy(code); done();
+  }
+});
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  ta.remove();
+}
+
+/* ================= شروع ================= */
+load();
+render();
+updateSpinBtn();
+</script>
+</body>
+</html>
